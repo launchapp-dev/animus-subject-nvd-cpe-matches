@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-nvd-cpe-matches"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "NVD CPE Match Criteria subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-nvd-cpe-matches"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "nvd.cpe-match/list",
+  "nvd.cpe-match/get",
+  "nvd.cpe-match/schema",
+  "health/check",
+]
+subject_kinds = ["nvd.cpe-match"]
+
+[[env]]
+key = "NVD_CPE_MATCH_STRING"
+description = "CPE 2.3 match string used to query the NVD CPE Match API, for example cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*."
+required = true
+
+[[env]]
+key = "NVD_CPE_MATCH_API_URL"
+description = "Optional NVD CPE Match API URL. Defaults to https://services.nvd.nist.gov/rest/json/cpematch/2.0."
+required = false
+
+[[env]]
+key = "NVD_CPE_MATCH_SEARCH_URL"
+description = "Optional NVD CPE search URL base. Defaults to https://nvd.nist.gov/products/cpe/search/results."
+required = false
+
+[[env]]
+key = "NVD_CPE_MATCH_API_KEY"
+description = "Optional NVD API key for higher rate limits."
+required = false
+
+[[env]]
+key = "NVD_CPE_MATCH_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
+
+[[env]]
+key = "NVD_CPE_MATCH_LIMIT"
+description = "Optional list page size from 1 to 500. Defaults to 20."
+required = false
